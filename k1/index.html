@@ -1,0 +1,1227 @@
+<title>지킴 K1 향정 캐비닛</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* Layout: 이름과 한 줄 설명 아래, 3D 스테이지(좌) + 캐비닛 모니터 패널(우)이 히어로. 그 아래로 차트 연동 / 출고 기록 / 관리 화면 / 사양 / 규정이 한 단 시트로 이어진다 */
+:root{
+  --bg:#eceef2; --paper:#ffffff; --sunk:#f4f5f8; --ink:#1c1c1c; --muted:#545a63; --soft:#858b95; --rule:rgba(28,28,28,.12);
+  --accent:#ffe922; --on-accent:#1c1c1c; --edge:#1c1c1c;
+  --ok:#17804a; --ok-bg:rgba(23,128,74,.10); --warn:#935700; --warn-bg:rgba(255,186,40,.20); --bad:#c0302b; --bad-bg:rgba(192,48,43,.09);
+  --stage-hi:#fbfbfc; --stage-lo:#d6dae0; --shadow:rgba(20,24,30,.16);
+  --f-display:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131518; --paper:#1c1f23; --sunk:#171a1d; --ink:#eceef1; --muted:#a8afb8; --soft:#7c838d; --rule:rgba(236,238,241,.13);
+  --accent:#ffe922; --on-accent:#1c1c1c; --edge:#1c1c1c;
+  --ok:#55c98c; --ok-bg:rgba(85,201,140,.13); --warn:#f0b443; --warn-bg:rgba(240,180,67,.14); --bad:#ff6f68; --bad-bg:rgba(255,111,104,.12);
+  --stage-hi:#2c3036; --stage-lo:#111316; --shadow:rgba(0,0,0,.45); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131518; --paper:#1c1f23; --sunk:#171a1d; --ink:#eceef1; --muted:#a8afb8; --soft:#7c838d; --rule:rgba(236,238,241,.13);
+  --accent:#ffe922; --on-accent:#1c1c1c; --edge:#1c1c1c;
+  --ok:#55c98c; --ok-bg:rgba(85,201,140,.13); --warn:#f0b443; --warn-bg:rgba(240,180,67,.14); --bad:#ff6f68; --bad-bg:rgba(255,111,104,.12);
+  --stage-hi:#2c3036; --stage-lo:#111316; --shadow:rgba(0,0,0,.45); color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.65 var(--f-body);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono,code{font-family:var(--f-mono)}
+h1,h2,h3{text-wrap:balance}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.muted{color:var(--muted)}
+.eyebrow{font:500 12px/1.4 var(--f-mono);letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:9px;font:600 13px/1 var(--f-mono);letter-spacing:.16em;color:var(--ink);text-decoration:none;flex:none}
+.mark{width:14px;height:14px;background:var(--accent);border:1.5px solid var(--edge);border-radius:3px}
+.bar nav{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.bar nav a{color:var(--muted);text-decoration:none;font-size:13.5px;white-space:nowrap}
+.bar nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding-block:30px 10px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:end;margin-bottom:22px}
+h1{font:800 clamp(46px,7.4vw,88px)/.92 var(--f-display);letter-spacing:-.035em;margin:0}
+h1 small{display:block;font:700 clamp(16px,1.6vw,20px)/1.3 var(--f-display);letter-spacing:-.01em;color:var(--muted);margin-top:14px}
+.lead{font-size:17px;line-height:1.62;margin:0 0 14px;max-width:46ch}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;margin:0;font-size:12.5px;color:var(--muted)}
+.facts b{font:500 12.5px var(--f-mono);color:var(--ink);margin-left:4px}
+@media (max-width:820px){.intro{grid-template-columns:1fr;gap:14px}}
+
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 388px;gap:14px}
+.stage{position:relative;min-width:0;height:clamp(460px,72vh,690px);border-radius:16px;overflow:hidden;border:1px solid var(--rule);
+  background:radial-gradient(110% 85% at 50% 28%,var(--stage-hi),var(--stage-lo))}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#gl:active{cursor:grabbing}
+.hs-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hs{position:absolute;left:0;top:0;pointer-events:auto;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);
+  font:600 11px/1 var(--f-mono);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 2px 6px var(--shadow)}
+.hs.on{background:var(--accent);color:var(--on-accent);border-color:var(--edge)}
+.hint{position:absolute;top:14px;left:16px;font:500 12px var(--f-mono);color:var(--muted);pointer-events:none}
+.tools{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tool{font:500 12.5px/1 var(--f-body);padding:8px 13px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+.tool:hover{border-color:var(--ink)}
+.tool[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.swatches{display:inline-flex;gap:6px;margin-left:auto;padding:4px 5px;border-radius:999px;background:var(--paper);border:1px solid var(--rule)}
+.sw{width:22px;height:22px;border-radius:50%;border:1px solid rgba(128,128,128,.5);cursor:pointer;padding:0}
+.sw[data-c="graphite"]{background:#2c3038}
+.sw[data-c="white"]{background:#e3e6ea}
+.sw.on{outline:2px solid var(--ink);outline-offset:2px}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:fl .55s ease-out}
+@keyframes fl{0%{opacity:.7}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.flash.go{animation:none}}
+.toast{position:absolute;top:12px;right:12px;max-width:min(330px,calc(100% - 24px));background:var(--paper);border:1px solid var(--ink);border-radius:12px;
+  padding:11px 13px;font-size:13px;line-height:1.5;box-shadow:0 8px 28px var(--shadow)}
+.toast b{display:block;font:600 11.5px var(--f-mono);letter-spacing:.04em;color:var(--muted);margin-bottom:3px}
+.loading{position:absolute;left:16px;right:16px;top:46%;text-align:center;color:var(--muted);font:500 13px var(--f-mono)}
+
+/* panel = 캐비닛 모니터 */
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:16px;display:flex;flex-direction:column;min-width:0;height:clamp(460px,72vh,690px)}
+.tabs{display:flex;border-bottom:1px solid var(--rule);padding:4px 8px 0}
+.tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;padding:11px 8px 10px;font:600 13.5px var(--f-body);color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.pane{flex:1;overflow:auto;padding:16px 18px 20px;min-height:0}
+.pane-note{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.demo-tag{display:flex;justify-content:space-between;align-items:center;font:500 11.5px var(--f-mono);color:var(--soft);margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;list-style:none;margin:0 0 18px;padding:0}
+.steps li{font:500 10.5px/1.2 var(--f-body);color:var(--soft);text-align:center;white-space:nowrap}
+.steps li i{display:block;height:4px;border-radius:2px;background:var(--rule);margin-bottom:6px}
+.steps li.done i{background:var(--ink)}
+.steps li.now{color:var(--ink);font-weight:600}
+.steps li.now i{background:var(--accent);box-shadow:0 0 0 1px var(--edge)}
+.k-lead{font:700 21px/1.3 var(--f-display);letter-spacing:-.01em;margin:0 0 5px}
+.k-sub{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 14px}
+.kstack{display:grid;gap:10px}
+.btn{font:600 14px/1 var(--f-body);padding:13px 16px;border-radius:11px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;width:100%}
+.btn:hover{background:var(--sunk)}
+.btn.accent{background:var(--accent);color:var(--on-accent);border-color:var(--edge)}
+.btn.accent:hover{filter:brightness(.96)}
+.btn.ghost{border-color:var(--rule);font-weight:500}
+.btn:disabled{opacity:.4;cursor:default}
+.picks{display:grid;gap:6px}
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;text-align:left;padding:10px 12px;border-radius:11px;
+  border:1px solid var(--rule);background:var(--paper);cursor:pointer;font-size:13.5px;line-height:1.4}
+.pick:hover{border-color:var(--ink)}
+.pick.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--sunk)}
+.pick .no{font:500 12px var(--f-mono);color:var(--muted)}
+.pick small{grid-column:2/4;color:var(--muted);font-size:12px}
+.pick.emg{border-style:dashed;border-color:var(--bad);color:var(--bad)}
+.tag{font:600 11px/1 var(--f-body);padding:4px 7px;border-radius:6px;border:1px solid var(--rule);color:var(--muted);white-space:nowrap}
+.tag.mj{border-color:var(--bad);color:var(--bad)}
+.tag.ok{border-color:transparent;background:var(--ok-bg);color:var(--ok)}
+.tag.bad{border-color:transparent;background:var(--bad-bg);color:var(--bad)}
+.tag.warn{border-color:transparent;background:var(--warn-bg);color:var(--warn)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.lbl{font:500 12px var(--f-mono);color:var(--muted);letter-spacing:.03em}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.stepper button{width:36px;height:34px;border:0;background:var(--sunk);cursor:pointer;font:600 16px var(--f-mono)}
+.stepper output{min-width:64px;text-align:center;font:600 14px var(--f-mono)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;padding:8px 14px;font:600 12.5px var(--f-mono);cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.fp{display:grid;place-items:center;gap:10px;width:100%;padding:26px 12px;border:1px dashed var(--soft);border-radius:14px;background:var(--sunk);cursor:pointer}
+.fp svg{width:74px;height:74px;color:var(--ink)}
+.fp span{font:600 14px var(--f-body)}
+.fp.scan svg{color:var(--warn);animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.35}}
+@media (prefers-reduced-motion: reduce){.fp.scan svg{animation:none}}
+.note{font-size:13px;line-height:1.55;padding:10px 12px;border-radius:10px;background:var(--sunk);border:1px solid var(--rule)}
+.note.bad{background:var(--bad-bg);border-color:transparent}
+.note.warn{background:var(--warn-bg);border-color:transparent}
+.shot{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:var(--sunk);aspect-ratio:4/3;display:grid;place-items:center;max-width:100%}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot span{font:500 12px var(--f-mono);color:var(--muted)}
+.gs1{width:100%;border-collapse:collapse;font-size:12.5px}
+.gs1 td{padding:6px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.gs1 td:first-child{font:500 12px var(--f-mono);color:var(--muted);width:44px}
+.gs1 td:last-child{font-family:var(--f-mono);text-align:right;word-break:break-all}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13px;line-height:1.45}
+.log li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px}
+.log .s{font:700 12px/1.45 var(--f-mono);text-align:center}
+.log .ok{color:var(--ok)} .log .bad{color:var(--bad)} .log .warn{color:var(--warn)} .log .info{color:var(--muted)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;cursor:pointer;line-height:1.45}
+.chk input{margin-top:3px;accent-color:var(--ink)}
+.mini{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:13px;padding:12px;border:1px solid var(--rule);border-radius:10px}
+.mini dt{color:var(--muted)} .mini dd{margin:0}
+
+.parts{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.part{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;width:100%;text-align:left;padding:9px 10px;border-radius:10px;border:1px solid transparent;background:none;cursor:pointer}
+.part:hover{background:var(--sunk)}
+.part.on{border-color:var(--ink);background:var(--sunk)}
+.pn{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:600 11px var(--f-mono)}
+.part.on .pn{background:var(--accent);color:var(--on-accent);border-color:var(--edge)}
+.part b{display:block;font-weight:600;font-size:14px}
+.part small{display:block;color:var(--muted);font-size:12.5px;line-height:1.45}
+.pdet{margin:2px 0 6px 46px;font-size:12.5px;line-height:1.5;color:var(--ink)}
+.pdet .mono{color:var(--muted)}
+
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr}
+  .stage{height:min(92vw,540px);min-height:380px}
+  .panel{height:auto}
+  .pane{overflow:visible}
+}
+
+/* sections */
+.sec{padding-block:64px 8px}
+.sec-head{max-width:760px;margin-bottom:26px}
+h2{font:800 clamp(26px,3.3vw,38px)/1.18 var(--f-display);letter-spacing:-.025em;margin:0 0 10px}
+.sec-head p{color:var(--muted);margin:0;max-width:62ch}
+h3{font:700 16px/1.35 var(--f-display);margin:0 0 6px}
+
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:16px;background:var(--paper);overflow:hidden}
+.pipe > div{padding:20px 20px 22px;position:relative;min-width:0}
+.pipe > div + div{border-left:1px solid var(--rule)}
+.pipe > div + div::before{content:"";position:absolute;left:-7px;top:26px;width:12px;height:12px;background:var(--paper);border-top:1px solid var(--rule);border-right:1px solid var(--rule);transform:rotate(45deg)}
+.pipe .who{font:500 11.5px var(--f-mono);color:var(--muted);letter-spacing:.04em;margin-bottom:10px;display:block}
+.pipe p{margin:0;font-size:14px;color:var(--muted)}
+.pipe .key h3::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:2px;background:var(--accent);box-shadow:0 0 0 1px var(--edge);vertical-align:2px}
+@media (max-width:900px){.pipe{grid-template-columns:1fr 1fr}.pipe > div:nth-child(3){border-left:0}.pipe > div:nth-child(n+3){border-top:1px solid var(--rule)}.pipe > div + div::before{display:none}}
+@media (max-width:540px){.pipe{grid-template-columns:1fr}.pipe > div + div{border-left:0;border-top:1px solid var(--rule)}}
+
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:30px}
+.trio > div{border-top:2px solid var(--ink);padding-top:12px;min-width:0}
+.trio p{margin:0;font-size:14px;color:var(--muted)}
+.trio .flowline{font:500 12px/1.6 var(--f-mono);color:var(--ink);margin-bottom:6px}
+.offline{margin-top:28px;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:14px;background:var(--paper);border:1px solid var(--rule)}
+.offline b{font:600 12px var(--f-mono);white-space:nowrap;padding:5px 8px;border-radius:6px;background:var(--accent);color:var(--on-accent);border:1px solid var(--edge)}
+.offline p{margin:0;font-size:14px}
+@media (max-width:760px){.trio{grid-template-columns:1fr;gap:18px}.offline{flex-direction:column}}
+
+.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.two .sec-copy p{color:var(--muted);margin:0 0 12px;max-width:52ch}
+.fields{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px;padding:0;list-style:none}
+.fields li{font-size:12.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--rule);background:var(--paper)}
+@media (max-width:900px){.two{grid-template-columns:1fr;gap:22px}}
+
+.rec{background:var(--paper);border:1px solid var(--ink);border-radius:14px;overflow:hidden}
+.rec-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 16px;border-bottom:1px solid var(--rule);font-size:13px}
+.rec-h .mono{font-weight:600}
+.rec-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;padding:16px}
+.rec-ph{margin:0}
+.rec-ph img,.rec-ph .ph-empty{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;background:var(--sunk);border:1px solid var(--rule)}
+.rec-ph .ph-empty{display:grid;place-items:center;color:var(--soft);font:500 12px var(--f-mono)}
+.rec-ph figcaption{font:500 11.5px var(--f-mono);color:var(--muted);margin-top:6px}
+.rec dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-content:start}
+.rec dl div{min-width:0}
+.rec dt{font-size:11.5px;color:var(--muted)}
+.rec dd{margin:0;font-size:13.5px;font-weight:500;overflow-wrap:anywhere}
+.chain{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--rule);background:var(--sunk)}
+.chain > div{min-width:0}
+.chain span{display:block;font-size:11px;color:var(--muted)}
+.chain code{font-size:11.5px;overflow-wrap:anywhere}
+.chain .me code{background:var(--accent);color:var(--on-accent);padding:1px 4px;border-radius:4px}
+.chain b{color:var(--soft);font-weight:400}
+
+/* admin mock */
+.win{background:var(--paper);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.win-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--rule);font:500 12.5px var(--f-mono);color:var(--muted)}
+.win-h b{color:var(--ink);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.tile{padding:16px 18px;min-width:0}
+.tile + .tile{border-left:1px solid var(--rule)}
+.tile span{display:block;font-size:12.5px;color:var(--muted)}
+.tile strong{display:flex;align-items:baseline;gap:8px;font:600 30px/1.2 var(--f-mono);font-variant-numeric:tabular-nums;margin-top:4px}
+.tile strong small{font:600 11px/1 var(--f-body);padding:4px 7px;border-radius:6px}
+.tile.warn strong small{background:var(--warn-bg);color:var(--warn)}
+.tile.bad strong small{background:var(--bad-bg);color:var(--bad)}
+.tile.ok strong small{background:var(--ok-bg);color:var(--ok)}
+.tile em{display:block;font-style:normal;font-size:12px;color:var(--soft);margin-top:2px}
+@media (max-width:760px){.tiles{grid-template-columns:1fr 1fr}.tile:nth-child(3){border-left:0}.tile:nth-child(n+3){border-top:1px solid var(--rule)}}
+.win-b{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.win-b > div{padding:18px;min-width:0}
+.win-b > div + div{border-left:1px solid var(--rule)}
+@media (max-width:900px){.win-b{grid-template-columns:1fr}.win-b > div + div{border-left:0;border-top:1px solid var(--rule)}}
+.scroll{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+table.t th{font:500 11.5px var(--f-body);color:var(--muted);text-align:left;padding:0 10px 8px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
+table.t td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top;white-space:nowrap}
+table.t tr.miss td{background:var(--bad-bg)}
+table.t tr.miss td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
+.alerts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.alerts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:13px;line-height:1.45}
+.alerts time{grid-column:2;font:500 11.5px var(--f-mono);color:var(--soft)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px;margin-top:30px}
+.feat > div{min-width:0}
+.feat p{margin:0;font-size:14px;color:var(--muted)}
+@media (max-width:860px){.feat{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.feat{grid-template-columns:1fr}}
+.deadline{margin-top:26px;font-size:13px;color:var(--muted);padding-top:14px;border-top:1px solid var(--rule)}
+.deadline b{color:var(--ink);font-weight:600}
+
+/* spec */
+.spec{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:6px 18px 2px}
+.spec table.t td{white-space:normal;min-width:90px}
+.spec table.t td:nth-child(3){min-width:220px}
+.spec table.t td:last-child{white-space:nowrap}
+.spec tr[data-id]{cursor:pointer}
+.spec tr[data-id]:hover td{background:var(--sunk)}
+.spec th{padding-top:14px !important}
+.hsn{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);font:600 11px var(--f-mono);cursor:pointer;padding:0}
+.spec-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:30px;align-items:start}
+.spec-foot p{color:var(--muted);font-size:14px;margin:0 0 10px}
+@media (max-width:900px){.spec-foot{grid-template-columns:1fr}}
+.cmp th:not(:first-child),.cmp td:not(:first-child){white-space:normal}
+.cmp td:first-child{color:var(--muted)}
+
+/* safety */
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 30px}
+.rules > div{border-top:1px solid var(--ink);padding-top:12px;min-width:0}
+.rules .k{font:500 11.5px var(--f-mono);color:var(--muted);letter-spacing:.05em;display:block;margin-bottom:6px}
+.rules p{margin:0;font-size:14px;color:var(--muted)}
+@media (max-width:860px){.rules{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.rules{grid-template-columns:1fr}}
+
+footer.foot{margin-top:70px;border-top:1px solid var(--rule);padding-block:22px 40px;font-size:12.5px;color:var(--muted)}
+footer.foot p{margin:0 0 4px;max-width:90ch}
+</style>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="#top"><i class="mark" aria-hidden="true"></i><span>JIKIM</span></a>
+  <nav aria-label="섹션">
+    <a href="#flow">차트 연동</a><a href="#record">출고 기록</a><a href="#admin">관리 화면</a><a href="#spec">사양</a><a href="#safety">안전과 규정</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="intro">
+    <div>
+      <p class="eyebrow">동물병원용 향정 / 마약 보관 캐비닛</p>
+      <h1>지킴 K1<small>지문으로 열고, 차트에 바로 적는 약장</small></h1>
+    </div>
+    <div>
+      <p class="lead">꺼낸 약은 그 자리에서 PlusVet 차트에 들어가요. 차트에 들어간 투약 기록은 PlusVet의 NIMS 연동으로 보고됩니다.</p>
+      <ul class="facts">
+        <li>지문 인증<b>R503</b></li><li>바코드<b>GS1 DataMatrix</b></li><li>전자락<b>12V fail-secure</b></li><li>냉장 온도<b>1분 간격 기록</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hero-grid">
+    <div class="stage" id="stage">
+      <canvas id="gl" aria-label="지킴 K1 3D 모델. 드래그해서 돌려 볼 수 있어요."></canvas>
+      <div class="hs-layer" id="hs"></div>
+      <div class="flash" id="flash"></div>
+      <div class="hint" id="hint">드래그해서 돌려 보세요</div>
+      <div class="loading" id="loading">3D 모델 불러오는 중</div>
+      <div class="toast" id="toast" role="status" hidden></div>
+      <div class="tools">
+        <button class="tool" id="tDoor" type="button">문 열기</button>
+        <button class="tool" id="tXray" type="button" aria-pressed="false">투시</button>
+        <button class="tool" id="tSpin" type="button" aria-pressed="true">자동 회전</button>
+        <button class="tool" id="tReset" type="button">전체 보기</button>
+        <span class="swatches" role="group" aria-label="색상">
+          <button class="sw on" type="button" data-c="graphite" aria-label="그래파이트" title="그래파이트"></button>
+          <button class="sw" type="button" data-c="white" aria-label="클리닉 화이트" title="클리닉 화이트"></button>
+        </span>
+      </div>
+    </div>
+
+    <aside class="panel" aria-label="캐비닛 모니터">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tabDemo" type="button" aria-selected="true" aria-controls="paneDemo">출고 해 보기</button>
+        <button role="tab" id="tabParts" type="button" aria-selected="false" aria-controls="paneParts">구성품 10</button>
+      </div>
+      <div class="pane" id="paneDemo" role="tabpanel" aria-labelledby="tabDemo">
+        <div class="demo-tag"><span>캐비닛 모니터 화면</span><span>예시 데이터</span></div>
+        <ol class="steps" id="steps"></ol>
+        <div id="kbody" aria-live="polite"></div>
+      </div>
+      <div class="pane" id="paneParts" role="tabpanel" aria-labelledby="tabParts" hidden>
+        <p class="pane-note">부품을 누르면 3D에서 그 자리를 비춰요. 안쪽 부품은 문이 열리면 번호가 보입니다.</p>
+        <ul class="parts" id="partsList"></ul>
+      </div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="sec" id="flow"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">차트 연동</p>
+    <h2>캐비닛에서 꺼낸 약이 차트와 NIMS 보고까지 이어집니다</h2>
+    <p>일반 스마트 금고는 열고 닫은 기록에서 멈춰요. 지킴 K1은 그 기록을 진료 차트에 넣고, 보고까지 한 줄로 잇습니다.</p>
+  </div>
+  <div class="pipe">
+    <div><span class="who">PlusVet 접수</span><h3>오늘 접수된 환자에서 고릅니다</h3><p>선처방이 없어도 돼요. 출고하는 순간 PlusVet에 접수된 환자 목록을 불러옵니다.</p></div>
+    <div><span class="who">캐비닛</span><h3>지문, 촬영, 바코드로 남깁니다</h3><p>누가 언제 무엇을 몇 개 꺼냈는지 기기 안 DB에 먼저 적고, 문이 열리는 순간 사진을 찍어요.</p></div>
+    <div class="key"><span class="who">PlusVet 차트</span><h3>차트에 자동으로 적어요</h3><p>출고한 약품과 수량을 임시 저장으로 넣고 다시 읽어 맞는지 확인합니다. 확정은 수의사가 해요.</p></div>
+    <div><span class="who">NIMS</span><h3>보고는 PlusVet 한 곳에서</h3><p>차트가 정확하면 투약 보고는 PlusVet의 NIMS 연동으로 이어집니다. 창구가 하나라 중복이나 누락이 줄어요.</p></div>
+  </div>
+  <div class="trio">
+    <div><h3>출고</h3><p class="flowline">지문 &gt; 환자 &gt; 약품과 수량 &gt; 열림과 촬영 &gt; 바코드 &gt; 차트</p><p>접수 전 응급 환자는 '응급'으로 먼저 꺼내요. 1시간 안에 환자를 연결하지 않으면 출고한 수의사와 관리자에게 등록 요청 알림이 갑니다.</p></div>
+    <div><h3>반납</h3><p class="flowline">지문 &gt; 그날 출고 환자 &gt; 바코드 &gt; 촬영</p><p>쓰지 않은 약은 그날 출고된 환자 목록에서 골라 돌려놓습니다. 차트에는 정정으로 반영하고 재고도 함께 고쳐요.</p></div>
+    <div><h3>입고</h3><p class="flowline">지문 &gt; 바코드 &gt; 재고 등록 &gt; 촬영</p><p>바코드에서 제품, 일련번호, 유효기간을 읽어 재고에 올립니다. 유효기간 30일 전에는 미리 알려 드려요.</p></div>
+  </div>
+  <div class="offline"><b>OFFLINE OK</b><p>인터넷이나 PlusVet에 문제가 있어도 캐비닛은 그대로 열립니다. 모든 출고와 반납은 기기 안 DB에 먼저 기록되고, 차트 입력은 대기열에 있다가 복구되면 보내요.</p></div>
+</div></section>
+
+<section class="sec" id="record"><div class="wrap two">
+  <div class="sec-copy">
+    <p class="eyebrow">출고 기록</p>
+    <h2>출고 한 건에 열 가지가 함께 남아요</h2>
+    <p>진료부 기재 요건에 맞춘 항목입니다.</p>
+    <ul class="fields"><li>환자와 보호자명</li><li>품명</li><li>일련번호</li><li>수량</li><li>취급일시</li><li>수의사명</li><li>체중</li><li>투여 경로</li><li>지문 인증 결과</li><li>카메라 사진</li></ul>
+    <p>기록은 고치지 않고 정정 기록을 덧붙입니다. 각 기록에 바로 앞 기록의 해시(SHA-256)를 넣어서, 나중에 누가 바꾸면 사슬이 끊겨 드러나요.</p>
+    <p class="muted" id="recNote" style="font-size:13px">위 패널에서 출고를 끝까지 해 보면 이 자리가 그 기록으로 바뀝니다.</p>
+  </div>
+  <div id="recordSlot"></div>
+</div></section>
+
+<section class="sec" id="admin"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">관리 화면</p>
+    <h2>원내 PC 브라우저에서 하루를 마감합니다</h2>
+    <p>미확인 출고, 환자가 연결되지 않은 응급 출고, 차트 입력 실패를 한 화면에서 봐요. 처방과 불출과 NIMS 보고가 어긋난 줄만 빨갛게 표시됩니다.</p>
+  </div>
+  <div class="win" role="img" aria-label="관리자 대시보드 예시 화면">
+    <div class="win-h"><span><b>관리자 대시보드</b>  예시 화면</span><span>2026-12-16 18:30 기준</span></div>
+    <div class="tiles">
+      <div class="tile warn"><span>미확인 출고</span><strong>2<small>확인 필요</small></strong><em>오늘 출고 9건 중</em></div>
+      <div class="tile bad"><span>환자 미연결 응급 출고</span><strong>1<small>1시간 지남</small></strong><em>12-15 18:20 케타민</em></div>
+      <div class="tile ok"><span>차트 입력 실패</span><strong>0<small>정상</small></strong><em>새벽 점검 통과 04:00</em></div>
+      <div class="tile ok"><span>냉장고 온도</span><strong>4.1<small>°C</small></strong><em>기준 2~8°C, 24시간 이탈 0회</em></div>
+    </div>
+    <div class="win-b">
+      <div>
+        <h3>처방, 불출, NIMS 보고 대사</h3>
+        <div class="scroll"><table class="t">
+          <thead><tr><th>취급일시</th><th>환자</th><th>품명</th><th>일련번호</th><th>처방</th><th>불출</th><th>NIMS</th><th>판정</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">12-16 09:42</td><td>보리 2412</td><td>미다졸람</td><td class="mono">..M9X4P1</td><td>1</td><td>1</td><td>보고 완료</td><td><span class="tag ok">일치</span></td></tr>
+            <tr><td class="mono">12-16 10:15</td><td>코코 2398</td><td>부토르파놀</td><td class="mono">..H3P8T2</td><td>1</td><td>1</td><td>보고 대기</td><td><span class="tag ok">일치</span></td></tr>
+            <tr class="miss"><td class="mono">12-15 18:20</td><td>응급</td><td>케타민</td><td class="mono">..X9F1C7</td><td>-</td><td>1</td><td>-</td><td><span class="tag bad">환자 미연결</span></td></tr>
+            <tr class="miss"><td class="mono">12-15 15:02</td><td>두부 2417</td><td>프로포폴</td><td class="mono">..Q4L6W3</td><td>2</td><td>1</td><td>보고 완료</td><td><span class="tag bad">수량 불일치</span></td></tr>
+            <tr><td class="mono">12-15 11:30</td><td>루이 2420</td><td>펜타닐</td><td class="mono">..B7N2K5</td><td>2</td><td>2</td><td>보고 완료</td><td><span class="tag ok">일치</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3>알림</h3>
+        <ul class="alerts">
+          <li><span class="tag bad">이상</span><span>진료 시간 밖 캐비닛 열림 (응급 출고)</span><time>12-15 21:47</time></li>
+          <li><span class="tag warn">주의</span><span>문이 2분 넘게 열려 있었어요</span><time>12-15 15:04</time></li>
+          <li><span class="tag warn">재고</span><span>부토르파놀 재고 4, 안전재고 5 아래</span><time>12-16 10:15</time></li>
+          <li><span class="tag">유효기간</span><span>케타민 로트 KT2511, 유효기간 30일 남음</span><time>12-16 06:00</time></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="feat">
+    <div><h3>일일 마감과 점검부</h3><p>퇴근 전 칸별 수량을 확인하면 주간 '의료용 마약류 저장시설 점검부' 양식이 만들어져요. 출력해서 서명합니다.</p></div>
+    <div><h3>잔량 폐기 2인 확인</h3><p>바이알을 나눠 쓰고 남은 양을 적고, 입회자가 카드를 태그해야 폐기가 끝납니다.</p></div>
+    <div><h3>NIMS 재고 대사</h3><p>NIMS 전산 재고와 실물 재고를 맞추는 체크리스트예요. 보고오류 탐지결과와 누락 보고를 주기적으로 확인합니다.</p></div>
+    <div><h3>체중 기반 용량 경고</h3><p>PlusVet의 최근 체중으로 mg/kg를 계산해요. 병원이 정한 범위를 넘으면 사유를 입력해야 출고됩니다.</p></div>
+    <div><h3>월간 리포트</h3><p>약품별, 수의사별, 진료과별 사용량과 환자 1명당 평균 사용량 추이를 보여 드려요.</p></div>
+    <div><h3>폐업과 양도</h3><p>폐업 신고 때 내는 마약류 현황과 처분계획서에 필요한 재고표를 바로 출력합니다.</p></div>
+  </div>
+  <p class="deadline"><b>보고 기한 안내</b>  프로포폴과 펜타닐은 취급 후 7일 이내, 그 외 마약류는 다음 달 10일까지, 변경보고는 기한 종료일부터 14일 이내입니다. 2023년 식약처 안내 기준이라 NIMS 공지로 다시 확인하세요.</p>
+</div></section>
+
+<section class="sec" id="spec"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">사양</p>
+    <h2>상용 부품으로 만든 열 가지 구성</h2>
+    <p>철제 캐비닛 하나에 지문 전자락을 달고, 안에 마약 금고와 향정 트레이, 소형 냉장고를 넣었어요. 행을 누르면 3D에서 그 부품을 비춥니다.</p>
+  </div>
+  <div class="spec"><div class="scroll"><table class="t">
+    <thead><tr><th></th><th>구성</th><th>부품</th><th>역할</th><th>부품가</th></tr></thead>
+    <tbody id="specBody"></tbody>
+  </table></div></div>
+  <div class="spec-foot">
+    <div>
+      <h3>무게 카운팅은 넣지 않았어요</h3>
+      <p>로드셀로 앰플과 바이알 개수를 세면 오차가 큽니다. 지킴 K1은 바코드 스캔과 일일 실사로 재고를 맞춰요.</p>
+      <h3>냉장고 열은 뒤로 뺍니다</h3>
+      <p>닫힌 철제 캐비닛 안에서는 냉장고 열이 갇혀요. 냉장고 뒤쪽 벽에 환기 구멍과 소형 팬을 두고, 전원선 구멍도 함께 냈습니다.</p>
+      <p class="muted" style="font-size:12.5px">부품가는 2026년 국내외 쇼핑몰 기준 대략치입니다. 마약 금고와 냉장고는 병원이 고른 제품을 씁니다.</p>
+    </div>
+    <div>
+      <h3>컨트롤러 두 가지</h3>
+      <div class="scroll"><table class="t cmp">
+        <thead><tr><th></th><th>라즈베리파이 5</th><th>태블릿 + ESP32</th></tr></thead>
+        <tbody>
+          <tr><td>부품 비용</td><td>약 45~55만원</td><td>약 35~60만원</td></tr>
+          <tr><td>화면</td><td>7인치 터치 모니터</td><td>태블릿 화면 (8~11인치)</td></tr>
+          <tr><td>카메라</td><td>별도 구매</td><td>전면 카메라 사용</td></tr>
+          <tr><td>정전 시</td><td>UPS 필요</td><td>내장 배터리로 화면과 기록 유지</td></tr>
+          <tr><td>연결</td><td>GPIO 직결</td><td>BLE, 서명한 열기 명령만 받음</td></tr>
+          <tr><td>24시간 운영</td><td>안정적</td><td>충전 제한 기능 있는 기종 권장</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="safety"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">안전과 규정</p>
+    <h2>법정 의무를 대신하지 않고 거듭 확인합니다</h2>
+    <p>기계식 이중 잠금과 서면 점검부는 그대로 둡니다. 지킴 K1은 그 위에 기록과 확인을 더해요.</p>
+  </div>
+  <div class="rules">
+    <div><span class="k">STORAGE</span><h3>이중 잠금은 그대로</h3><p>마약은 이중 잠금 철제 금고에, 향정은 잠금장치가 있는 캐비닛에 둡니다. 전자락은 기존 열쇠 잠금에 더하는 방식이에요.</p></div>
+    <div><span class="k">FAIL-SECURE</span><h3>전원이 끊겨도 잠겨 있어요</h3><p>배선이 끊기거나 정전이 나도 락은 잠긴 채 유지됩니다. 급할 때는 관리자 열쇠로 열고, 나중에 사유를 입력해요.</p></div>
+    <div><span class="k">BIOMETRIC / CCTV</span><h3>지문과 카메라</h3><p>지문은 원본 이미지 없이 특징점 템플릿만 기기 안에 암호화합니다. 직원마다 서면 동의를 받고, 영상은 문이 열리는 전후만 찍으며 음성은 녹음하지 않아요.</p></div>
+    <div><span class="k">APPEND-ONLY</span><h3>고치지 않고 덧붙입니다</h3><p>잘못된 기록은 정정 기록으로 바로잡아요. 기록마다 앞 기록의 해시를 넣고, 하루 한 번 외부 저장소에 백업합니다.</p></div>
+    <div><span class="k">RETENTION</span><h3>보존과 폐업</h3><p>취급 기록은 법정 보존 기간보다 길게 둡니다. 2026년 11월 12일부터 의무가 된 폐업 시 마약류 현황과 처분계획서용 재고표도 바로 나와요.</p></div>
+    <div><span class="k">DEVICE</span><h3>기기 보안</h3><p>차트 연동 토큰은 이 기기에만 둡니다. 디스크 암호화와 USB 부팅 차단, 원내망 분리를 적용했어요.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>근거 문서: 향정 / 마약 금고 자체 개발 계획 (차트 / NIMS 연동), 2026-12-09, 이상문.</p>
+  <p>완성품을 가정해 만든 컨셉 카탈로그입니다. 제품명은 가칭이고, 화면 속 환자, 수의사, 약품 코드, 일련번호는 모두 예시예요. PlusVet 차트 입력 경로 중 처방(수가) 항목 입력은 아직 확인 전입니다.</p>
+</div></footer>
+
+<script type="module">
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------------- 데이터 (예시) ---------------- */
+const VET = { name: '한서윤', lic: '12345' };
+const PATIENTS = [
+  { chart: '2412', name: '보리', breed: '말티즈', kg: 3.2, owner: '김*정', dept: '외래' },
+  { chart: '2398', name: '코코', breed: '코리안 숏헤어', kg: 4.6, owner: '이*호', dept: '입원' },
+  { chart: '2417', name: '두부', breed: '포메라니안', kg: 2.1, owner: '박*은', dept: '수술' },
+  { chart: '2420', name: '루이', breed: '골든 리트리버', kg: 31.5, owner: '최*민', dept: '수술' },
+];
+const DRUGS = [
+  { id: 'mdz', name: '미다졸람 주사 5mg/1mL', cls: '향정', loc: '트레이 A-1', tray: 'A', stock: 18, unit: '앰플', gtin: '08806551012340', lot: 'MZ2611', exp: '2027-08-31' },
+  { id: 'ket', name: '케타민 주사 50mg/mL 10mL', cls: '향정', loc: '트레이 A-2', tray: 'A', stock: 6, unit: '바이알', gtin: '08806551023456', lot: 'KT2511', exp: '2027-01-15' },
+  { id: 'but', name: '부토르파놀 주사 10mg/mL', cls: '향정', loc: '트레이 B-1', tray: 'B', stock: 4, unit: '바이알', gtin: '08806551034562', lot: 'BT2603', exp: '2027-11-30' },
+  { id: 'ppf', name: '프로포폴 주사 1% 20mL', cls: '향정', loc: '트레이 B-2', tray: 'B', stock: 12, unit: '바이알', gtin: '08806551045678', lot: 'PF2609', exp: '2028-02-28' },
+  { id: 'fen', name: '펜타닐 주사 50mcg/mL 2mL', cls: '마약', loc: '마약 금고', tray: null, stock: 10, unit: '앰플', gtin: '08806551056784', lot: 'FT2607', exp: '2027-06-30' },
+];
+const PARTS = [
+  { id: 'cab', n: 1, name: '철제 캐비닛', part: '외문 철제 캐비닛, 높이 900~1000mm, 깊이 450~500mm, 강판 0.8mm 이상', role: '마약 금고, 향정 트레이, 냉장고를 담고 바닥에 고정', cost: '10~70만원' },
+  { id: 'lock', n: 2, name: '전자락과 문 센서', part: '택배함형 12V 락 (예: Eboxlock MA1215S) + 릴레이 1채널, 리드 스위치', role: '캐비닛 잠금, 열림과 닫힘 기록, 전원이 끊기면 잠긴 채 유지', cost: '1~2만원', inside: true },
+  { id: 'finger', n: 3, name: '지문 모듈', part: 'R503 지문 모듈 (RGB 링)', role: '캐비닛 열기, 출고 / 반납 / 입고 인증', cost: '약 7만원' },
+  { id: 'screen', n: 4, name: '터치 모니터와 컨트롤러', part: '라즈베리파이 5 + 7인치 터치 모니터', role: '출고 / 반납 / 입고 화면, 기록, PlusVet 연동', cost: '약 25만원' },
+  { id: 'cam', n: 5, name: '카메라', part: '라즈베리파이 카메라 모듈 3 또는 USB 웹캠', role: '문이 열릴 때마다 사진 촬영', cost: '5~8만원' },
+  { id: 'scan', n: 6, name: '바코드 스캐너', part: 'USB 2D 스캐너 (GS1 DataMatrix 판독)', role: '입고 / 출고 / 반납 스캔, 일련번호와 유효기간 읽기', cost: '5~10만원' },
+  { id: 'safe', n: 7, name: '마약 금고', part: '디지털 비밀번호 + 열쇠 병행 철제 금고', role: '마약 이중 잠금, 시스템과 별도인 금고 자체 비밀번호', cost: '별도', inside: true },
+  { id: 'tray', n: 8, name: '향정 트레이', part: '칸막이 트레이 2단, 칸별 라벨', role: '품목별 정리, 출고 칸 안내', cost: '수만원', inside: true },
+  { id: 'fridge', n: 9, name: '소형 냉장고와 온도센서', part: '캐비닛에 들어가는 소형 냉장고 + 디지털 온도센서', role: '냉장 향정 보관, 1분 간격 온도 기록, 이탈 알림', cost: '별도', inside: true },
+  { id: 'ups', n: 10, name: '소형 UPS', part: '소형 UPS', role: '정전 때 기록 유지와 안전 종료', cost: '5~15만원' },
+];
+
+/* 3D 뷰어 API. 3D 를 못 불러와도 데모는 돌아가게 기본값은 아무것도 안 한다 */
+const V = { open() {}, close() {}, led() {}, ring() {}, safe() {}, tray() {}, beam() {}, photo() { return null; }, screen() {}, focus() {}, showHotspots() {}, isOpen() { return false; } };
+
+/* ---------------- 공통 ---------------- */
+const pad = n => String(n).padStart(2, '0');
+const fmt = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const serial = () => Array.from({ length: 10 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
+async function sha(text) {
+  try {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  } catch { // ponytail: SubtleCrypto 가 없는 환경이면 화면용 가짜 해시
+    let h = 0; for (const c of text) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    return h.toString(16).padStart(8, '0').repeat(8);
+  }
+}
+let toastTimer;
+function toast(title, msg) {
+  const t = $('#toast'); t.innerHTML = `<b>${title}</b>${msg}`; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 5200);
+}
+function flashFx() { const f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+
+/* ---------------- 출고 기록 ---------------- */
+const EX = { no: 1041, prev: '9c2e41d07ab3f5e81b04c6a2d93e7f1058aa4d2c7e19b3f60d8e2a417c5b9e03', when: '2026-12-16 09:42', pt: '보리 (차트 2412)', owner: '김*정',
+  drug: '미다졸람 주사 5mg/1mL', serial: 'K7Q2M9X4P1', qty: '1 앰플', vet: `${VET.name} (면허 ${VET.lic})`, kg: '3.2 kg', route: 'IV',
+  fp: '일치 (템플릿 03번)', status: '차트 확정, NIMS 보고 완료', ok: true, photo: null, hash: '' };
+function recHTML(r) {
+  const rows = [['환자', r.pt], ['보호자명', r.owner], ['품명', r.drug], ['일련번호', r.serial, 1], ['수량', r.qty], ['취급일시', r.when, 1],
+    ['수의사', r.vet], ['체중', r.kg, 1], ['투여 경로', r.route, 1], ['지문 인증', r.fp]];
+  return `<article class="rec">
+    <header class="rec-h"><span class="mono">출고 #${r.no}</span><span class="tag ${r.ok ? 'ok' : 'warn'}">${r.status}</span></header>
+    <div class="rec-b">
+      <figure class="rec-ph">${r.photo ? `<img src="${r.photo}" alt="출고 때 캐비닛 카메라가 찍은 사진">` : '<div class="ph-empty">카메라 사진</div>'}
+        <figcaption>CAM1  ${r.when}</figcaption></figure>
+      <dl>${rows.map(([k, v, m]) => `<div><dt>${k}</dt><dd${m ? ' class="mono"' : ''}>${v}</dd></div>`).join('')}</dl>
+    </div>
+    <footer class="chain">
+      <div><span>앞 기록 #${r.no - 1}</span><code>${r.prev.slice(0, 16)}</code></div><b aria-hidden="true">&rarr;</b>
+      <div class="me"><span>이 기록 #${r.no}</span><code>${(r.hash || '계산 중').slice(0, 16)}</code></div><b aria-hidden="true">&rarr;</b>
+      <div><span>다음 기록 #${r.no + 1}</span><code>이 해시를 이어 받음</code></div>
+    </footer></article>`;
+}
+let shownRec = EX;
+const showRecord = r => { shownRec = r; $('#recordSlot').innerHTML = recHTML(r); };
+const recPayload = r => JSON.stringify({ ...r, photo: undefined, hash: undefined });
+sha(EX.prev + recPayload(EX)).then(h => { EX.hash = h; if (shownRec === EX) showRecord(EX); });
+showRecord(EX);
+
+/* ---------------- 출고 데모 ---------------- */
+const STEP_NAMES = ['지문', '환자', '약품', '열림', '스캔', '차트', '확인'];
+const D = {};
+function reset() {
+  Object.assign(D, { step: 0, pt: null, emg: false, drug: null, qty: 1, route: 'IV', photo: null, scan: null, fail: false, log: [], chart: null, admin: false, busy: false, when: null, fpScan: false });
+  V.close(); V.led('idle'); V.ring('idle'); V.safe(false); V.tray(null);
+  render();
+}
+const drugOf = () => DRUGS.find(d => d.id === D.drug);
+const ptLabel = () => D.pt ? `${D.pt.name} (차트 ${D.pt.chart})` : '응급 (환자 미연결)';
+const FP_SVG = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 22a14 14 0 0 1 28 0v3"/><path d="M15 22a9 9 0 0 1 18 0v6c0 4-1 8-3 11"/><path d="M20 22a4 4 0 0 1 8 0v7c0 4-1.5 8-4 11"/><path d="M24 23v6c0 3-1 6-3 9"/><path d="M10 30c0 4 1 7 3 10"/><path d="M15 30c0 5 1 9 4 12"/><path d="M38 31c0 3-.5 6-2 9"/></svg>';
+
+const VIEWS = [
+  () => `<p class="k-lead">지문을 대 주세요</p>
+    <p class="k-sub">출고, 반납, 입고 모두 지문 인증으로 시작해요. 동의하지 않은 직원은 RFID 카드와 PIN을 씁니다.</p>
+    <button class="fp ${D.fpScan ? 'scan' : ''}" data-act="finger" type="button">${FP_SVG}<span>${D.fpScan ? '지문 확인 중' : '여기를 눌러 지문 대기'}</span></button>`,
+  () => `<p class="k-lead">출고할 환자를 고르세요</p>
+    <p class="k-sub">${VET.name} 수의사로 인증됐어요. PlusVet에 오늘 접수된 환자 ${PATIENTS.length}명입니다. 선처방이 없어도 됩니다.</p>
+    <div class="picks">${PATIENTS.map((p, i) => `<button class="pick" type="button" data-act="pt" data-i="${i}"><span class="no">${p.chart}</span><b>${p.name}</b><span class="tag">${p.dept}</span><small>${p.breed}, ${p.kg}kg, 보호자 ${p.owner}</small></button>`).join('')}
+    <button class="pick emg" type="button" data-act="emg"><span class="no">!</span><b>응급 출고</b><span></span><small>차트에 아직 접수되지 않은 환자. 1시간 안에 환자를 연결해요.</small></button></div>`,
+  () => {
+    const d = drugOf();
+    return `<p class="k-lead">약품과 수량</p>
+    <p class="k-sub">${ptLabel()}${D.pt ? `, 차트 체중 ${D.pt.kg}kg` : ''}</p>
+    <div class="kstack">
+      <div class="picks">${DRUGS.map(x => `<button class="pick ${D.drug === x.id ? 'sel' : ''}" type="button" data-act="drug" data-id="${x.id}"><span class="tag ${x.cls === '마약' ? 'mj' : ''}">${x.cls}</span><b>${x.name}</b><span class="no">재고 ${x.stock}</span><small>${x.loc}</small></button>`).join('')}</div>
+      <div class="row"><span class="lbl">수량</span><span class="stepper"><button type="button" data-act="qty" data-d="-1" aria-label="수량 줄이기">-</button><output>${D.qty} ${d ? d.unit : ''}</output><button type="button" data-act="qty" data-d="1" aria-label="수량 늘리기">+</button></span></div>
+      <div class="row"><span class="lbl">투여 경로</span><span class="seg">${['IV', 'IM', 'SC'].map(r => `<button type="button" data-act="route" data-r="${r}" aria-pressed="${D.route === r}">${r}</button>`).join('')}</span></div>
+      <button class="btn accent" type="button" data-act="open" ${d ? '' : 'disabled'}>등록하고 캐비닛 열기</button>
+    </div>`;
+  },
+  () => {
+    const d = drugOf();
+    return `<p class="k-lead">캐비닛이 열렸어요</p>
+    <p class="k-sub">문이 열리는 순간 위쪽 카메라가 찍었습니다. 이 사진은 출고 기록에 붙어요.</p>
+    <div class="kstack">
+      <figure class="shot">${D.photo ? `<img src="${D.photo}" alt="캐비닛 카메라 사진">` : '<span>촬영 중</span>'}</figure>
+      ${d.cls === '마약'
+        ? `<div class="note warn"><b>${d.name}</b>은 마약 금고에 있어요. 마약 금고는 시스템과 별도로 금고 자체 비밀번호로 엽니다.</div>`
+        : `<div class="note"><b>${d.loc}</b> 칸에서 ${D.qty}${d.unit === '앰플' ? '앰플' : '병'} 꺼내세요. 트레이가 앞으로 나와 있어요.</div>`}
+      <button class="btn" type="button" data-act="toscan" ${D.busy ? 'disabled' : ''}>꺼냈어요, 바코드 확인</button>
+    </div>`;
+  },
+  () => {
+    const d = drugOf();
+    const res = D.scan ? `<table class="gs1"><tbody>
+        <tr><td>(01)</td><td>제품코드</td><td>${d.gtin}</td></tr>
+        <tr><td>(10)</td><td>로트</td><td>${d.lot}</td></tr>
+        <tr><td>(17)</td><td>유효기간</td><td>${d.exp}</td></tr>
+        <tr><td>(21)</td><td>일련번호</td><td>${D.scan.join('<br>')}</td></tr></tbody></table>
+        <div class="note" style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span>등록한 약품, 수량과 일치해요</span><span class="tag ok">확인</span></div>
+        <button class="btn accent" type="button" data-act="close">문 닫고 차트에 기록</button>` : `<button class="btn accent" type="button" data-act="scan" ${D.busy ? 'disabled' : ''}>${D.busy ? '읽는 중' : `스캔 (${D.qty}개)`}</button>`;
+    return `<p class="k-lead">꺼낸 약의 바코드를 스캔하세요</p>
+    <p class="k-sub">GS1 DataMatrix에서 제품코드, 로트, 유효기간, 일련번호를 읽어 실물이 맞는지 봅니다.</p>
+    <div class="kstack">${res}</div>`;
+  },
+  () => {
+    if (D.emg && !D.pt) return `<p class="k-lead">환자를 연결해 주세요</p>
+      <p class="k-sub">응급 출고라 아직 연결된 환자가 없어요. 차트 입력은 대기열에서 기다립니다.</p>
+      <div class="kstack">
+        <div class="note bad">1시간 안에 연결하지 않으면 출고한 수의사와 관리자에게 PlusVet 메신저로 등록 요청이 갑니다.</div>
+        <button class="btn ghost" type="button" data-act="hour">1시간 지난 상황 보기</button>
+        <span class="lbl">지금 접수된 환자와 연결</span>
+        <div class="picks">${PATIENTS.map((p, i) => `<button class="pick" type="button" data-act="link" data-i="${i}"><span class="no">${p.chart}</span><b>${p.name}</b><span class="tag">${p.dept}</span><small>${p.breed}, ${p.kg}kg</small></button>`).join('')}</div>
+      </div>`;
+    const done = D.chart !== null;
+    return `<p class="k-lead">PlusVet 차트에 기록</p>
+    <p class="k-sub">${ptLabel()}, ${drugOf().name} ${D.qty}${drugOf().unit}</p>
+    <div class="kstack">
+      ${D.log.length ? '' : `<label class="chk"><input type="checkbox" id="failSim" ${D.fail ? 'checked' : ''}> 차트 화면이 바뀐 상황으로 해 보기</label>
+      <button class="btn accent" type="button" data-act="chart" ${D.busy ? 'disabled' : ''}>차트에 입력</button>`}
+      <ol class="log">${D.log.map(([s, t]) => `<li><span class="s ${s}">${{ ok: '✓', bad: '✕', warn: '!', info: '-' }[s]}</span><span>${t}</span></li>`).join('')}</ol>
+      ${done ? `<button class="btn" type="button" data-act="toadmin">관리자 확인으로</button>` : ''}
+    </div>`;
+  },
+  () => {
+    const d = drugOf();
+    return `<p class="k-lead">관리자 확인</p>
+    <p class="k-sub">원내 PC의 관리자 화면에 미확인 출고로 올라와 있어요.</p>
+    <div class="kstack">
+      <dl class="mini"><dt>환자</dt><dd>${ptLabel()}</dd><dt>약품</dt><dd>${d.name}</dd><dt>수량</dt><dd>${D.qty} ${d.unit}, ${D.route}</dd><dt>수의사</dt><dd>${VET.name}</dd>
+        <dt>차트</dt><dd>${D.chart === 'ok' ? '<span class="tag ok">임시 저장 확인</span>' : '<span class="tag warn">입력 실패, 직접 입력 필요</span>'}</dd></dl>
+      ${D.admin ? `<ol class="log">${(D.chart === 'ok'
+        ? [['ok', '관리자 확인 완료'], ['ok', '수의사가 차트를 확정하면 PlusVet NIMS 연동으로 투약 보고']]
+        : [['ok', '관리자 확인 완료'], ['warn', '관리자가 PlusVet에 직접 입력한 뒤 NIMS 보고'], ['info', '이 건은 대사 화면에 해결될 때까지 남아요']])
+        .map(([s, t]) => `<li><span class="s ${s}">${{ ok: '✓', warn: '!', info: '-' }[s]}</span><span>${t}</span></li>`).join('')}</ol>
+        <button class="btn accent" type="button" data-act="torecord">출고 기록 보기</button>`
+        : `<button class="btn accent" type="button" data-act="admin">관리자로 확인</button>`}
+    </div>`;
+  },
+  () => `<p class="k-lead">출고를 마쳤어요</p>
+    <p class="k-sub">아래 '출고 기록' 칸에도 같은 기록이 들어갔습니다.</p>
+    <div class="kstack">${D.rec ? recHTML(D.rec) : ''}<button class="btn ghost" type="button" data-act="restart">처음부터 다시</button></div>`,
+];
+
+const SCREEN = [
+  () => D.fpScan ? ['지문 확인 중', '잠시만요', 'warn'] : ['지문을 대 주세요', '출고  반납  입고', 'idle'],
+  () => ['환자 선택', `${VET.name} 수의사 인증`, 'idle'],
+  () => ['약품과 수량', D.pt ? `${D.pt.name}  ${D.pt.kg}kg` : '응급 출고', D.emg ? 'bad' : 'idle'],
+  () => ['캐비닛 열림', D.photo ? '카메라 촬영됨' : '촬영 중', 'ok'],
+  () => ['바코드 스캔', drugOf().name.split(' ')[0], 'idle'],
+  () => D.chart === 'fail' ? ['차트 입력 실패', '관리자에게 알림', 'bad'] : D.chart === 'ok' ? ['차트 입력 확인', 'PlusVet 임시 저장', 'ok'] : ['차트 기록', ptLabel(), 'idle'],
+  () => ['관리자 확인', D.admin ? '확인 완료' : '대기 중', D.admin ? 'ok' : 'idle'],
+  () => ['출고 완료', D.rec ? `기록 #${D.rec.no}` : '', 'ok'],
+];
+
+function render() {
+  $('#steps').innerHTML = STEP_NAMES.map((s, i) => `<li class="${i < D.step ? 'done' : i === D.step ? 'now' : ''}"><i></i>${s}</li>`).join('');
+  $('#kbody').innerHTML = VIEWS[D.step]();
+  V.screen(...SCREEN[D.step]());
+}
+const go = s => { D.step = s; render(); $('#paneDemo').scrollTop = 0; };
+const later = (ms, fn) => setTimeout(fn, reduce ? Math.min(ms, 120) : ms);
+
+const ACT = {
+  finger() {
+    D.busy = D.fpScan = true; V.ring('scan'); V.led('auth'); render();
+    later(1100, () => { D.busy = D.fpScan = false; V.ring('ok'); go(1); later(1600, () => V.ring('idle')); });
+  },
+  pt(b) { D.pt = PATIENTS[+b.dataset.i]; D.emg = false; go(2); },
+  emg() { D.pt = null; D.emg = true; go(2); },
+  drug(b) { D.drug = b.dataset.id; D.qty = 1; render(); },
+  qty(b) { const d = drugOf(); if (!d) return; D.qty = Math.max(1, Math.min(Math.min(d.stock, 5), D.qty + +b.dataset.d)); render(); },
+  route(b) { D.route = b.dataset.r; render(); },
+  open() {
+    const d = drugOf(); D.when = new Date(); D.busy = true; go(3);
+    V.open();
+    if (d.cls === '마약') later(1500, () => V.safe(true)); else later(900, () => V.tray(d.tray));
+    later(950, () => { flashFx(); D.photo = V.photo(); D.busy = false; render(); });
+  },
+  toscan() { go(4); },
+  scan() {
+    D.busy = true; V.beam(true); render();
+    later(1000, () => { V.beam(false); D.scan = Array.from({ length: D.qty }, serial); D.busy = false; render(); });
+  },
+  close() { V.close(); V.safe(false); V.tray(null); D.log = []; D.chart = null; go(5); },
+  hour() { toast('PlusVet 메신저 알림', `응급 출고 1건이 1시간 넘게 환자와 연결되지 않았어요. ${VET.name} 수의사와 관리자에게 등록을 요청했습니다.`); },
+  link(b) { D.pt = PATIENTS[+b.dataset.i]; render(); },
+  chart() {
+    D.busy = true; D.fail = !!$('#failSim')?.checked;
+    const lines = D.fail
+      ? [['ok', '기기 DB에 출고 기록 저장, 앞 기록 해시 연결'], ['ok', `PlusVet 처방에 임시 저장으로 입력 (작성자 ${VET.name})`], ['bad', '방금 쓴 차트를 다시 읽었더니 약품이 없어요'],
+         ['warn', "이 건을 '입력 실패'로 표시하고 관리자에게 알림"], ['warn', '같은 실패가 반복되어 오류와 로그를 저장소 이슈로 등록'], ['info', 'Claude가 원인을 찾아 수정안을 만들고, 원장님 승인 뒤 반영'], ['info', '그동안 이 건은 관리자가 직접 입력해요. 캐비닛은 계속 쓸 수 있습니다.']]
+      : [['ok', '기기 DB에 출고 기록 저장, 앞 기록 해시 연결'], ['ok', `PlusVet 처방에 임시 저장으로 입력 (작성자 ${VET.name})`], ['ok', '방금 쓴 차트를 다시 읽어 약품과 수량 대조'], ['info', '확정은 수의사가 PlusVet에서 합니다']];
+    if (D.fail) V.led('alert');
+    lines.forEach((l, i) => later(450 * (i + 1), () => {
+      D.log.push(l);
+      if (i === lines.length - 1) { D.chart = D.fail ? 'fail' : 'ok'; D.busy = false; later(1400, () => V.led('idle')); }
+      render();
+    }));
+    render();
+  },
+  toadmin() { go(6); },
+  admin() { D.admin = true; render(); },
+  async torecord() {
+    const d = drugOf();
+    const r = { no: EX.no + 1, prev: EX.hash || EX.prev, when: fmt(D.when), pt: ptLabel(), owner: D.pt ? D.pt.owner : '-', drug: d.name, serial: D.scan.join(', '),
+      qty: `${D.qty} ${d.unit}`, vet: `${VET.name} (면허 ${VET.lic})`, kg: D.pt ? `${D.pt.kg} kg` : '-', route: D.route, fp: '일치 (템플릿 03번)',
+      status: D.chart === 'ok' ? '관리자 확인, 수의사 확정 대기' : '차트 입력 실패, 직접 입력 대기', ok: D.chart === 'ok', photo: D.photo, hash: '' };
+    r.hash = await sha(r.prev + recPayload(r));
+    D.rec = r; showRecord(r); $('#recNote').textContent = '방금 데모로 만든 출고 기록입니다. 해시는 앞 기록(#1041)의 해시를 이어 받아 계산했어요.';
+    go(7);
+  },
+  restart() { reset(); },
+};
+$('#kbody').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled || (D.busy && b.dataset.act !== 'hour')) return;
+  ACT[b.dataset.act](b);
+});
+$('#kbody').addEventListener('change', e => { if (e.target.id === 'failSim') D.fail = e.target.checked; });
+
+/* ---------------- 탭 / 구성품 / 사양 ---------------- */
+function setTab(which) {
+  const demo = which === 'demo';
+  $('#tabDemo').setAttribute('aria-selected', demo); $('#tabParts').setAttribute('aria-selected', !demo);
+  $('#paneDemo').hidden = !demo; $('#paneParts').hidden = demo;
+  V.showHotspots(!demo);
+}
+$('#tabDemo').onclick = () => setTab('demo');
+$('#tabParts').onclick = () => setTab('parts');
+
+$('#partsList').innerHTML = PARTS.map(p => `<li><button class="part" type="button" data-id="${p.id}"><span class="pn">${p.n}</span><span><b>${p.name}</b><small>${p.role}</small></span></button>
+  <div class="pdet" hidden>${p.part}<br><span class="mono">부품가 ${p.cost}</span></div></li>`).join('');
+let selected = null;
+function selectPart(id) {
+  selected = id;
+  document.querySelectorAll('.part').forEach(b => { const on = b.dataset.id === id; b.classList.toggle('on', on); b.nextElementSibling.hidden = !on; });
+  document.querySelectorAll('.hs').forEach(h => h.classList.toggle('on', h.dataset.id === id));
+  V.focus(id);
+}
+$('#partsList').addEventListener('click', e => { const b = e.target.closest('.part'); if (b) selectPart(b.dataset.id); });
+
+$('#specBody').innerHTML = PARTS.map(p => `<tr data-id="${p.id}"><td><button class="hsn" type="button" aria-label="${p.name} 3D로 보기">${p.n}</button></td><td><b>${p.name}</b></td><td>${p.part}</td><td>${p.role}</td><td class="mono">${p.cost}</td></tr>`).join('');
+$('#specBody').addEventListener('click', e => {
+  const tr = e.target.closest('tr[data-id]'); if (!tr) return;
+  setTab('parts'); selectPart(tr.dataset.id);
+  $('#stage').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+});
+
+reset();
+
+/* ---------------- 3D ---------------- */
+init3D().catch(err => {
+  console.error(err);
+  $('#loading').textContent = '3D 모델을 불러오지 못했어요. 출고 데모는 그대로 쓸 수 있습니다.';
+});
+
+async function init3D() {
+  const [THREE, { OrbitControls }, { RoomEnvironment }, { RoundedBoxGeometry }] = await Promise.all([
+    import('three'), import('three/addons/controls/OrbitControls.js'),
+    import('three/addons/environments/RoomEnvironment.js'), import('three/addons/geometries/RoundedBoxGeometry.js'),
+  ]);
+  const stage = $('#stage'), canvas = $('#gl');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.85;
+
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 30);
+  const HOME = { pos: new THREE.Vector3(1.85, 1.32, 2.45), target: new THREE.Vector3(0, 0.58, 0) };
+  camera.position.copy(HOME.pos);
+  const controls = new OrbitControls(camera, canvas);
+  controls.target.copy(HOME.target);
+  controls.enableDamping = true; controls.enablePan = false;
+  controls.minDistance = 0.3; controls.maxDistance = 4.5; controls.maxPolarAngle = Math.PI * 0.495;
+  controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.6;
+
+  const key = new THREE.DirectionalLight(0xffffff, 2.1);
+  key.position.set(1.6, 3.2, 2.3); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  Object.assign(key.shadow.camera, { left: -1.3, right: 1.3, top: 1.6, bottom: -1.3, near: 0.5, far: 8 });
+  key.shadow.bias = -0.0004; key.shadow.normalBias = 0.015; key.shadow.radius = 5;
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0xdfe8ff, 1.1); rim.position.set(-2.2, 1.8, -2.0); scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f99, 0.3));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.ShadowMaterial({ opacity: 0.22 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+  /* 재질 */
+  const BODY = { graphite: [0x2c3038, 0x3c414a], white: [0xe3e6ea, 0xc9cdd3] };
+  const M = {
+    body: new THREE.MeshPhysicalMaterial({ color: BODY.graphite[0], roughness: 0.46, metalness: 0.35, clearcoat: 0.35, clearcoatRoughness: 0.35 }),
+    inner: new THREE.MeshStandardMaterial({ color: BODY.graphite[1], roughness: 0.75, metalness: 0.2 }),
+    safe: new THREE.MeshPhysicalMaterial({ color: 0x16181b, roughness: 0.36, metalness: 0.55, clearcoat: 0.5, clearcoatRoughness: 0.3 }),
+    chrome: new THREE.MeshStandardMaterial({ color: 0xe4e7eb, roughness: 0.16, metalness: 1 }),
+    dark: new THREE.MeshStandardMaterial({ color: 0x1b1d21, roughness: 0.5, metalness: 0.1 }),
+    white: new THREE.MeshStandardMaterial({ color: 0xf2f3f5, roughness: 0.32, metalness: 0.02 }),
+    grey: new THREE.MeshStandardMaterial({ color: 0xb4b9c1, roughness: 0.45, metalness: 0.15 }),
+    tray: new THREE.MeshStandardMaterial({ color: 0xf2f0ea, roughness: 0.6 }),
+    amber: new THREE.MeshPhysicalMaterial({ color: 0xa8641c, roughness: 0.08, transmission: 0.5, thickness: 0.01, ior: 1.5 }),
+    clear: new THREE.MeshPhysicalMaterial({ color: 0xe6eef2, roughness: 0.05, transmission: 0.8, thickness: 0.006, ior: 1.5 }),
+    red: new THREE.MeshStandardMaterial({ color: 0xc8322d, roughness: 0.5 }),
+    hole: new THREE.MeshBasicMaterial({ color: 0x07080a }),
+    glass: new THREE.MeshPhysicalMaterial({ color: 0x0a0b0d, roughness: 0.08, metalness: 0.2, clearcoat: 1 }),
+  };
+  const ledMat = new THREE.MeshStandardMaterial({ color: 0x111316, emissive: 0xcfd8e3, emissiveIntensity: 0.5 });
+  const ringMat = new THREE.MeshStandardMaterial({ color: 0x111316, emissive: 0x3d86ff, emissiveIntensity: 1.4 });
+  const greenDot = new THREE.MeshStandardMaterial({ color: 0x0a2a14, emissive: 0x34d27c, emissiveIntensity: 1.6 });
+  const redDot = new THREE.MeshStandardMaterial({ color: 0x2a0a0a, emissive: 0xff4d45, emissiveIntensity: 1.8 });
+
+  /* 캔버스 텍스처 (글꼴이 늦게 와도 다시 그린다) */
+  const redraws = [];
+  function canvasTex(w, h, draw) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'); const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    const run = () => { draw(g, w, h); t.needsUpdate = true; }; run(); redraws.push(run);
+    return { t, g, run };
+  }
+  const MONO = '"IBM Plex Mono", ui-monospace, monospace', SANS = '"IBM Plex Sans KR", "Apple SD Gothic Neo", sans-serif', DISP = '"Gothic A1", "Apple SD Gothic Neo", sans-serif';
+  let scr = ['지문을 대 주세요', '출고  반납  입고', 'idle'];
+  const screenTex = canvasTex(640, 400, (g, w, h) => {
+    const [title, sub, tone] = scr;
+    g.fillStyle = '#0e1013'; g.fillRect(0, 0, w, h);
+    const band = { ok: '#2fbf71', warn: '#ffe922', bad: '#ff5a52', idle: '#262a31' }[tone];
+    g.fillStyle = band; g.fillRect(0, 0, w, 60);
+    g.fillStyle = tone === 'warn' ? '#1c1c1c' : '#ffffff';
+    g.font = `600 26px ${MONO}`; g.textBaseline = 'middle'; g.fillText('JIKIM K1', 26, 31);
+    const d = new Date(); g.textAlign = 'right'; g.fillText(`${pad(d.getHours())}:${pad(d.getMinutes())}`, w - 26, 31); g.textAlign = 'left';
+    g.fillStyle = '#ffffff'; g.font = `700 56px ${DISP}`; g.fillText(title, 26, 180, w - 52);
+    g.fillStyle = '#9aa1ab'; g.font = `400 30px ${SANS}`; g.fillText(sub, 26, 250, w - 52);
+    g.fillStyle = '#ffe922'; g.fillRect(26, 330, 64, 8);
+  });
+  const fridgeTex = canvasTex(200, 80, (g, w, h) => {
+    g.fillStyle = '#0a0c0b'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#5ee39a'; g.font = `600 46px ${MONO}`; g.textBaseline = 'middle'; g.fillText('4.1°C', 18, 44);
+  });
+  const keypadTex = canvasTex(120, 160, (g, w, h) => {
+    g.fillStyle = '#0b0c0e'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#123d29'; g.fillRect(12, 10, w - 24, 26);
+    g.fillStyle = '#5ee39a'; g.font = `600 16px ${MONO}`; g.textBaseline = 'middle'; g.fillText('* * * *', 22, 24);
+    '123456789*0#'.split('').forEach((k, i) => {
+      const x = 14 + (i % 3) * 32, y = 46 + Math.floor(i / 3) * 28;
+      g.fillStyle = '#2b2e34'; g.fillRect(x, y, 27, 22);
+      g.fillStyle = '#d2d6dc'; g.font = `500 14px ${MONO}`; g.textAlign = 'center'; g.fillText(k, x + 13.5, y + 12); g.textAlign = 'left';
+    });
+  });
+  const plateTex = canvasTex(512, 128, (g, w, h) => {
+    g.fillStyle = '#17191c'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#ffe922'; g.fillRect(36, 42, 44, 44);
+    g.fillStyle = '#eef0f3'; g.font = `600 58px ${MONO}`; g.textBaseline = 'middle'; g.fillText('JIKIM K1', 108, 66);
+  });
+  document.fonts?.ready.then(() => redraws.forEach(r => r()));
+
+  /* 형상 */
+  const W = 0.6, H = 0.95, Dp = 0.48, T = 0.014;
+  const cab = new THREE.Group(); cab.position.y = 0.03; scene.add(cab);
+  function mesh(geo, mat, x = 0, y = 0, z = 0, parent = cab, shadow = true) {
+    const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z);
+    m.castShadow = shadow; m.receiveShadow = true; parent.add(m); return m;
+  }
+  const B = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+  const RB = (w, h, d, r = 0.006) => new RoundedBoxGeometry(w, h, d, 3, r);
+  const CY = (r, h, s = 32) => new THREE.CylinderGeometry(r, r, h, s);
+  const group = (parent = cab, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
+
+  // 외함
+  const shellG = group();
+  mesh(B(W - 0.05, 0.03, Dp - 0.05), M.dark, 0, -0.015, 0, shellG); // 바닥 받침 (바닥 고정)
+  mesh(B(T, H, Dp), M.body, -W / 2 + T / 2, H / 2, 0, shellG);
+  mesh(B(T, H, Dp), M.body, W / 2 - T / 2, H / 2, 0, shellG);
+  mesh(B(W, H, T), M.body, 0, H / 2, -Dp / 2 + T / 2, shellG);
+  mesh(RB(W + 0.004, T + 0.002, Dp + 0.004, 0.004), M.body, 0, H - T / 2, 0, shellG);
+  mesh(B(W, T, Dp), M.body, 0, T / 2, 0, shellG);
+  mesh(B(W - 2 * T, H - 2 * T, 0.002), M.inner, 0, H / 2, -Dp / 2 + T + 0.001, shellG);
+  mesh(B(W - 2 * T, 0.012, Dp - T - 0.02), M.inner, 0, 0.5, -0.003, shellG); // 선반
+  // 뒷벽 환기 구멍 + 팬, 배선 구멍
+  const holes = new THREE.InstancedMesh(new THREE.CircleGeometry(0.0065, 18), M.hole, 48);
+  let hi = 0; const mtx = new THREE.Matrix4(), rotY = new THREE.Matrix4().makeRotationY(Math.PI);
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 8; c++) {
+    mtx.makeTranslation(-0.22 + c * 0.034, 0.12 + r * 0.05, -Dp / 2 - 0.0008).multiply(rotY); holes.setMatrixAt(hi++, mtx);
+  }
+  cab.add(holes);
+  const fan = group(cab, 0.15, 0.27, -Dp / 2 - 0.012);
+  mesh(B(0.085, 0.085, 0.022), M.dark, 0, 0, 0, fan);
+  mesh(new THREE.TorusGeometry(0.034, 0.003, 10, 40), M.grey, 0, 0, -0.012, fan);
+  mesh(CY(0.012, 0.006), M.grey, 0, 0, -0.012, fan).rotation.x = Math.PI / 2;
+  mesh(new THREE.TorusGeometry(0.012, 0.004, 10, 28), M.dark, 0.12, 0.9, -Dp / 2 - 0.002); // 배선 구멍
+
+  // 앞문 (왼쪽 경첩)
+  const door = group(cab, -W / 2, 0, Dp / 2);
+  mesh(RB(W, H, 0.022, 0.006), M.body, W / 2, H / 2, 0.011, door);
+  mesh(B(W - 0.06, H - 0.06, 0.004), M.inner, W / 2, H / 2, -0.002, door);
+  mesh(B(0.016, 0.17, 0.016), M.chrome, W - 0.055, 0.56, 0.05, door);
+  mesh(B(0.012, 0.012, 0.03), M.chrome, W - 0.055, 0.49, 0.036, door);
+  mesh(B(0.012, 0.012, 0.03), M.chrome, W - 0.055, 0.63, 0.036, door);
+  mesh(CY(0.012, 0.012), M.chrome, W - 0.055, 0.42, 0.026, door).rotation.x = Math.PI / 2;
+  mesh(B(0.003, 0.013, 0.002), M.hole, W - 0.055, 0.42, 0.033, door, false);
+  const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.0375), new THREE.MeshStandardMaterial({ map: plateTex.t, roughness: 0.35, metalness: 0.3 }));
+  plate.position.set(W / 2, H - 0.11, 0.0225); door.add(plate);
+  for (const y of [0.12, H - 0.12]) mesh(CY(0.007, 0.06, 16), M.chrome, -0.003, y, 0.016, door);
+  // 문 안쪽 ㄱ자 브래킷 + 리드 스위치 자석
+  mesh(B(0.035, 0.07, 0.004), M.chrome, W - 0.05, 0.62, -0.006, door);
+  mesh(B(0.004, 0.07, 0.045), M.chrome, W - 0.066, 0.62, -0.028, door);
+  mesh(B(0.02, 0.008, 0.01), M.grey, W / 2 + 0.2, H - T - 0.006, -0.009, door);
+
+  // 전자락 (오른쪽 안벽) + 리드 스위치
+  const lockG = group();
+  mesh(RB(0.03, 0.12, 0.07, 0.004), M.grey, W / 2 - T - 0.015, 0.62, 0.19, lockG);
+  mesh(B(0.002, 0.008, 0.008), greenDot, W / 2 - T - 0.031, 0.66, 0.2, lockG, false);
+  const latch = mesh(B(0.02, 0.022, 0.016), M.chrome, W / 2 - T - 0.04, 0.62, 0.205, lockG);
+  const latchX = latch.position.x;
+  mesh(B(0.025, 0.008, 0.012), M.white, 0.2, H - T - 0.006, Dp / 2 - 0.012, lockG);
+  // 배선: 전자락 > 옆벽 > 뒷벽 구멍 > 위 컨트롤러
+  const wire = new THREE.CatmullRomCurve3([[0.271, 0.68, 0.19], [0.279, 0.74, 0.0], [0.279, 0.86, -0.19], [0.2, 0.9, -0.222], [0.12, 0.9, -0.24], [0.1, 0.93, -0.262],
+    [0.0, H + 0.012, -0.262], [-0.12, H + 0.02, -0.21]].map(p => new THREE.Vector3(...p)));
+  mesh(new THREE.TubeGeometry(wire, 90, 0.0032, 8), M.dark, 0, 0, 0, lockG);
+
+  // 냉장고
+  const fridgeG = group();
+  const FW = 0.44, FH = 0.44, FD = 0.4, fy = T + FH / 2 + 0.004, fz = -0.02;
+  mesh(RB(FW, FH, FD, 0.014), M.white, 0, fy, fz, fridgeG);
+  mesh(RB(FW - 0.008, FH - 0.008, 0.02, 0.008), M.white, 0, fy, fz + FD / 2 + 0.008, fridgeG);
+  mesh(B(0.012, 0.18, 0.018), M.grey, FW / 2 - 0.04, fy + 0.02, fz + FD / 2 + 0.024, fridgeG);
+  const fdisp = new THREE.Mesh(new THREE.PlaneGeometry(0.075, 0.03), new THREE.MeshBasicMaterial({ map: fridgeTex.t, toneMapped: false }));
+  fdisp.position.set(-FW / 2 + 0.07, fy + FH / 2 - 0.045, fz + FD / 2 + 0.0185); fridgeG.add(fdisp);
+
+  // 마약 금고
+  const safeG = group();
+  const SW = 0.28, SH = 0.3, SD = 0.36, sx = -0.135, sy = 0.506 + SH / 2, sz = -0.035, st = 0.016;
+  mesh(B(st, SH, SD), M.safe, sx - SW / 2 + st / 2, sy, sz, safeG);
+  mesh(B(st, SH, SD), M.safe, sx + SW / 2 - st / 2, sy, sz, safeG);
+  mesh(B(SW, st, SD), M.safe, sx, sy + SH / 2 - st / 2, sz, safeG);
+  mesh(B(SW, st, SD), M.safe, sx, sy - SH / 2 + st / 2, sz, safeG);
+  mesh(B(SW, SH, st), M.safe, sx, sy, sz - SD / 2 + st / 2, safeG);
+  for (let i = 0; i < 3; i++) {
+    mesh(B(0.07, 0.045, 0.1), M.white, sx - 0.075 + i * 0.075, sy - SH / 2 + st + 0.023, sz + 0.02, safeG);
+    mesh(B(0.0705, 0.008, 0.1005), M.red, sx - 0.075 + i * 0.075, sy - SH / 2 + st + 0.03, sz + 0.02, safeG, false);
+  }
+  const safeDoor = group(safeG, sx - SW / 2, sy, sz + SD / 2);
+  mesh(RB(SW, SH, 0.026, 0.005), M.safe, SW / 2, 0, 0.013, safeDoor);
+  const kp = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.08), new THREE.MeshBasicMaterial({ map: keypadTex.t, toneMapped: false }));
+  kp.position.set(SW - 0.065, 0.05, 0.0265); safeDoor.add(kp);
+  mesh(CY(0.014, 0.012), M.chrome, SW - 0.065, -0.07, 0.03, safeDoor).rotation.x = Math.PI / 2;
+  mesh(B(0.06, 0.011, 0.01), M.chrome, SW - 0.08, -0.07, 0.039, safeDoor);
+  mesh(CY(0.007, 0.007), M.chrome, SW - 0.12, -0.03, 0.028, safeDoor).rotation.x = Math.PI / 2; // 열쇠 구멍
+  for (const y of [-0.1, 0.1]) mesh(CY(0.006, 0.05, 16), M.chrome, -0.002, y, 0.014, safeDoor);
+
+  // 향정 트레이 2단
+  const trayG = group();
+  const capCols = [0xd23b33, 0x2f6fd6, 0xe7b416, 0x2f9e5a, 0x8a8f99, 0xd23b33].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.4 }));
+  const trayZ = -0.035;
+  function makeTray(y, kind) {
+    const g = group(trayG, 0.145, y, trayZ);
+    const tw = 0.21, th = 0.055, td = 0.34, wt = 0.004;
+    mesh(B(tw, wt, td), M.tray, 0, wt / 2, 0, g);
+    mesh(B(wt, th, td), M.tray, -tw / 2 + wt / 2, th / 2, 0, g);
+    mesh(B(wt, th, td), M.tray, tw / 2 - wt / 2, th / 2, 0, g);
+    mesh(B(tw, th, wt), M.tray, 0, th / 2, -td / 2 + wt / 2, g);
+    mesh(B(tw, th * 0.75, wt), M.tray, 0, th * 0.375, td / 2 - wt / 2, g);
+    mesh(B(tw * 0.5, 0.014, 0.002), M.white, 0, th * 0.4, td / 2 + 0.0012, g, false);
+    for (const x of [-tw / 6, tw / 6]) mesh(B(0.003, th * 0.8, td - 0.01), M.tray, x, th * 0.4, 0, g);
+    mesh(B(tw - 0.01, th * 0.8, 0.003), M.tray, 0, th * 0.4, 0, g);
+    let ci = 0;
+    for (const cz of [-td / 4, td / 4]) for (const cx of [-tw / 3, 0, tw / 3]) {
+      const cap = capCols[ci++];
+      const n = kind === 'vial' ? 2 : 3;
+      for (let k = 0; k < n; k++) {
+        const ox = (k - (n - 1) / 2) * (kind === 'vial' ? 0.026 : 0.018);
+        if (kind === 'vial') {
+          mesh(CY(0.011, 0.04, 20), M.amber, cx + ox, wt + 0.02, cz, g);
+          mesh(CY(0.0115, 0.008, 20), cap, cx + ox, wt + 0.044, cz, g);
+        } else {
+          mesh(CY(0.007, 0.05, 16), M.clear, cx + ox, wt + 0.025, cz, g);
+          mesh(CY(0.0072, 0.006, 16), cap, cx + ox, wt + 0.03, cz, g, false);
+        }
+      }
+    }
+    return g;
+  }
+  const trayA = makeTray(0.506, 'vial');
+  mesh(B(0.22, 0.008, 0.36), M.inner, 0.145, 0.655, trayZ, trayG);
+  for (const x of [0.145 - 0.106, 0.145 + 0.106]) mesh(B(0.006, 0.15, 0.36), M.inner, x, 0.58, trayZ, trayG);
+  const trayB = makeTray(0.659, 'amp');
+
+  const inLight = new THREE.PointLight(0xfff2dc, 0, 1.2, 2); inLight.position.set(0, 0.9, 0.08); cab.add(inLight);
+
+  // 위쪽: 컨트롤러, UPS, 모니터, 카메라, 지문, 스캐너, 상태 LED
+  const ctrlG = group();
+  mesh(RB(0.15, 0.045, 0.11, 0.008), M.dark, -0.16, H + 0.0225, -0.13, ctrlG);
+  for (let i = 0; i < 5; i++) mesh(B(0.09, 0.002, 0.003), M.hole, -0.16, H + 0.046, -0.16 + i * 0.012, ctrlG, false);
+  const upsG = group();
+  mesh(RB(0.11, 0.075, 0.15, 0.008), M.grey, 0.19, H + 0.0375, -0.12, upsG);
+  mesh(B(0.006, 0.006, 0.002), greenDot, 0.17, H + 0.05, -0.044, upsG, false);
+  mesh(B(0.03, 0.01, 0.002), M.dark, 0.21, H + 0.05, -0.044, upsG, false);
+
+  const scrG = group(cab, -0.06, H, 0.06);
+  mesh(RB(0.13, 0.008, 0.09, 0.003), M.dark, 0, 0.004, 0, scrG);
+  mesh(B(0.02, 0.08, 0.012), M.dark, 0, 0.045, -0.02, scrG).rotation.x = -0.25;
+  const mon = group(scrG, 0, 0.1, -0.005); mon.rotation.x = -0.32;
+  mesh(RB(0.19, 0.125, 0.014, 0.004), M.dark, 0, 0, 0, mon);
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.172, 0.1075), new THREE.MeshBasicMaterial({ map: screenTex.t, toneMapped: false }));
+  screen.position.z = 0.0072; mon.add(screen);
+
+  const camG = group(cab, -0.262, H, 0.16);
+  mesh(CY(0.02, 0.006), M.dark, 0, 0.003, 0, camG);
+  mesh(CY(0.006, 0.22, 16), M.dark, 0, 0.11, 0, camG);
+  const head = group(camG, 0, 0.23, 0);
+  mesh(RB(0.05, 0.032, 0.036, 0.006), M.dark, 0, 0, 0, head);
+  mesh(CY(0.01, 0.012), M.glass, 0, 0, 0.022, head).rotation.x = Math.PI / 2;
+  mesh(B(0.004, 0.004, 0.002), redDot, 0.016, 0.009, 0.019, head, false);
+  const lookAtW = new THREE.Vector3(0.04, 0.5, 0.72); // 윗면 앞쪽, 열린 문, 앞에 선 사람 자리
+  scene.updateMatrixWorld(true); head.lookAt(lookAtW);
+  const flashL = new THREE.PointLight(0xffffff, 0, 2.2, 2); head.add(flashL); flashL.position.z = 0.03;
+
+  const fpG = group(cab, 0.15, H, 0.15);
+  const pod = group(fpG, 0, 0.012, 0); pod.rotation.x = 0.32;
+  mesh(RB(0.08, 0.03, 0.07, 0.008), M.dark, 0, 0, 0, pod);
+  mesh(CY(0.0125, 0.004), M.glass, 0, 0.016, 0, pod);
+  const ring = mesh(new THREE.TorusGeometry(0.0155, 0.0022, 12, 48), ringMat, 0, 0.016, 0, pod, false); ring.rotation.x = Math.PI / 2;
+
+  const scanG = group(cab, 0.235, H, 0.03);
+  mesh(RB(0.06, 0.03, 0.08, 0.006), M.dark, 0, 0.015, 0, scanG);
+  const gun = group(scanG, 0, 0.028, -0.005); gun.rotation.x = 0.35;
+  mesh(RB(0.03, 0.09, 0.035, 0.008), M.dark, 0, 0.045, 0, gun);
+  mesh(RB(0.046, 0.036, 0.075, 0.009), M.dark, 0, 0.1, 0.018, gun);
+  mesh(B(0.034, 0.022, 0.002), new THREE.MeshStandardMaterial({ color: 0x3a0d0d, emissive: 0x7a1010, emissiveIntensity: 0.6 }), 0, 0.1, 0.0565, gun, false);
+  const beamMat = new THREE.MeshBasicMaterial({ color: 0xff3b30, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+  const beam = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.24, 4, 1, true), beamMat);
+  beam.rotation.x = -Math.PI / 2; beam.position.set(0, 0.1, 0.0575 + 0.12); gun.add(beam);
+
+  mesh(B(W - 0.06, 0.005, 0.008), ledMat, 0, H + 0.0025, Dp / 2 - 0.012, cab, false);
+
+  /* 부품 등록: 포커스용 오브젝트 + 번호 위치 */
+  const anchor = (parent, x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); parent.add(o); return o; };
+  const PART3D = {
+    cab: { obj: cab, a: anchor(door, 0.1, 0.25, 0.03) },
+    lock: { obj: lockG, a: anchor(lockG, 0.262, 0.7, 0.2) },
+    finger: { obj: fpG, a: anchor(fpG, 0, 0.05, 0.01) },
+    screen: { obj: scrG, a: anchor(mon, 0, 0.075, 0) },
+    cam: { obj: camG, a: anchor(head, 0, 0.03, 0) },
+    scan: { obj: scanG, a: anchor(gun, 0, 0.13, 0.02) },
+    safe: { obj: safeG, a: anchor(safeDoor, 0.14, 0.0, 0.035) },
+    tray: { obj: trayG, a: anchor(trayA, 0, 0.07, 0.17) },
+    fridge: { obj: fridgeG, a: anchor(fridgeG, -0.05, fy + 0.08, fz + FD / 2 + 0.03) },
+    ups: { obj: upsG, a: anchor(upsG, 0.19, H + 0.09, -0.12) },
+  };
+
+  /* 번호 핫스팟 */
+  const hsLayer = $('#hs'); let hsOn = false;
+  const hsEls = PARTS.map(p => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'hs'; b.dataset.id = p.id; b.textContent = p.n;
+    b.setAttribute('aria-label', p.name); b.title = p.name; b.hidden = true;
+    b.onclick = () => selectPart(p.id); hsLayer.append(b); return { p, b };
+  });
+
+  /* 상태 */
+  const S = { door: 0, doorG: 0, latch: 0, latchG: 0, closing: false, safe: 0, safeG: 0, ta: 0, taG: 0, tb: 0, tbG: 0, beam: 0, beamG: 0, flash: 0, ring: 'idle', led: 'idle', xray: false };
+  const LED = { idle: [0xcfd8e3, 0.5], auth: [0xffe922, 2.2], open: [0x34d27c, 2.2], alert: [0xff4d45, 2.4] };
+  const RING = { idle: [0x3d86ff, 1.4], scan: [0xffe922, 2.6], ok: [0x34d27c, 2.4], bad: [0xff4d45, 2.6] };
+  const doorBtn = $('#tDoor');
+  const syncDoorBtn = () => { doorBtn.textContent = S.doorG ? '문 닫기' : '문 열기'; };
+  let openTimer;
+  function open() { S.closing = false; S.latchG = 1; S.led = 'open'; clearTimeout(openTimer); openTimer = setTimeout(() => { S.doorG = 1; syncDoorBtn(); }, reduce ? 0 : 380); }
+  function close() { clearTimeout(openTimer); S.doorG = 0; S.closing = true; syncDoorBtn(); }
+
+  let focusGoal = null, sel = null;
+  const helper = new THREE.Box3Helper(new THREE.Box3(), 0xffe922);
+  helper.material.depthTest = false; helper.material.transparent = true; helper.renderOrder = 10; helper.visible = false; scene.add(helper);
+  const tmpBox = new THREE.Box3(), tmpV = new THREE.Vector3(), tmpS = new THREE.Vector3();
+  function focus(id) {
+    const p = PARTS.find(x => x.id === id); controls.autoRotate = false; $('#tSpin').setAttribute('aria-pressed', 'false');
+    if (id === 'cab') { sel = null; helper.visible = false; focusGoal = { target: HOME.target.clone(), pos: HOME.pos.clone() }; return; }
+    if (p.inside && !S.doorG && !S.xray) open();
+    sel = PART3D[id].obj; helper.visible = true;
+    tmpBox.setFromObject(sel); tmpBox.getCenter(tmpV); tmpBox.getSize(tmpS);
+    const dir = p.inside ? new THREE.Vector3(0.38, 0.32, 0.87).normalize() : camera.position.clone().sub(controls.target).normalize();
+    if (!p.inside && dir.z < 0.25) dir.set(0.5, 0.45, 0.74).normalize();
+    const dist = Math.max(0.42, tmpS.length() * 2.3);
+    focusGoal = { target: tmpV.clone(), pos: tmpV.clone().add(dir.multiplyScalar(dist)) };
+  }
+  controls.addEventListener('start', () => { focusGoal = null; if (controls.autoRotate) { controls.autoRotate = false; $('#tSpin').setAttribute('aria-pressed', 'false'); } $('#hint').hidden = true; });
+
+  /* 카메라 사진: 카메라 모듈 위치에서 한 장 렌더해 흑백 CCTV 처럼 */
+  const snapCam = new THREE.PerspectiveCamera(68, 4 / 3, 0.03, 10);
+  function photo() {
+    head.getWorldPosition(snapCam.position);
+    snapCam.position.add(new THREE.Vector3(0, 0, 0.04).applyQuaternion(head.getWorldQuaternion(new THREE.Quaternion())));
+    snapCam.aspect = canvas.width / canvas.height; snapCam.updateProjectionMatrix(); snapCam.lookAt(lookAtW);
+    const hv = helper.visible; helper.visible = false;
+    renderer.render(scene, snapCam);
+    const cw = canvas.width, ch = canvas.height;
+    let sw = cw, sh = ch, sx2 = 0, sy2 = 0;
+    if (cw / ch > 4 / 3) { sw = ch * 4 / 3; sx2 = (cw - sw) / 2; } else { sh = cw * 3 / 4; sy2 = (ch - sh) / 2; }
+    const c = document.createElement('canvas'); c.width = 480; c.height = 360; const g = c.getContext('2d');
+    g.fillStyle = '#7d8288'; g.fillRect(0, 0, 480, 360);
+    g.filter = 'grayscale(1) contrast(1.15) brightness(1.05)';
+    g.drawImage(canvas, sx2, sy2, sw, sh, 0, 0, 480, 360);
+    g.filter = 'none';
+    g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, 0, 480, 30);
+    g.fillStyle = '#fff'; g.font = `500 15px ${MONO}`; g.textBaseline = 'middle';
+    g.fillText(`CAM1  ${fmt(new Date())}:${pad(new Date().getSeconds())}`, 12, 15);
+    g.fillStyle = '#ff4d45'; g.beginPath(); g.arc(462, 15, 6, 0, Math.PI * 2); g.fill();
+    helper.visible = hv;
+    renderer.render(scene, camera);
+    S.flash = 1.4;
+    try { return c.toDataURL('image/jpeg', 0.82); } catch { return null; }
+  }
+
+  Object.assign(V, {
+    open, close,
+    led: s => (S.led = s), ring: s => (S.ring = s),
+    safe: on => (S.safeG = on ? 1 : 0),
+    tray: t => { S.taG = t === 'A' ? 1 : 0; S.tbG = t === 'B' ? 1 : 0; },
+    beam: on => (S.beamG = on ? 1 : 0),
+    photo, focus,
+    screen: (a, b, c) => { scr = [a, b, c]; screenTex.run(); },
+    showHotspots: on => { hsOn = on; },
+    isOpen: () => !!S.doorG,
+  });
+  V.screen(...SCREEN[D.step]());
+
+  /* 툴바 */
+  doorBtn.onclick = () => (S.doorG ? close() : open());
+  $('#tXray').onclick = e => {
+    S.xray = !S.xray; e.currentTarget.setAttribute('aria-pressed', S.xray);
+    Object.assign(M.body, { transparent: S.xray, opacity: S.xray ? 0.14 : 1, depthWrite: !S.xray }); M.body.needsUpdate = true;
+  };
+  $('#tSpin').onclick = e => { controls.autoRotate = !controls.autoRotate; e.currentTarget.setAttribute('aria-pressed', controls.autoRotate); };
+  $('#tReset').onclick = () => { sel = null; helper.visible = false; focusGoal = { target: HOME.target.clone(), pos: HOME.pos.clone() }; };
+  document.querySelectorAll('.sw').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x === b));
+    const [o, i] = BODY[b.dataset.c]; M.body.color.setHex(o); M.inner.color.setHex(i);
+  });
+
+  /* 크기 */
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    camera.fov = camera.aspect < 1 ? Math.min(50, 30 / camera.aspect * 0.8) : 30;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(stage); resize();
+  let visible = true;
+  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(stage);
+
+  /* 루프 */
+  const clock = new THREE.Clock(); const pv = new THREE.Vector3();
+  function tick() {
+    requestAnimationFrame(tick);
+    const dt = Math.min(clock.getDelta(), 0.05); if (!visible) return;
+    const t = clock.elapsedTime, k = x => 1 - Math.exp(-x * dt);
+    S.latch += (S.latchG - S.latch) * k(14);
+    S.door += (S.doorG - S.door) * k(4);
+    S.safe += (S.safeG - S.safe) * k(3.5);
+    S.ta += (S.taG - S.ta) * k(4); S.tb += (S.tbG - S.tb) * k(4);
+    S.beam += (S.beamG - S.beam) * k(12);
+    if (S.closing && S.door < 0.015) { S.closing = false; S.latchG = 0; if (S.led === 'open') S.led = 'idle'; }
+    door.rotation.y = -1.95 * S.door;
+    latch.position.x = latchX + 0.016 * S.latch;
+    safeDoor.rotation.y = -1.42 * S.safe;
+    trayA.position.z = trayZ + 0.17 * S.ta; trayB.position.z = trayZ + 0.17 * S.tb;
+    inLight.intensity = 0.16 * S.door;
+    const [lc, li] = LED[S.led]; ledMat.emissive.setHex(lc); ledMat.emissiveIntensity = li * (S.led === 'alert' ? 0.6 + 0.4 * Math.sin(t * 10) : 1);
+    const [rc, ri] = RING[S.ring]; ringMat.emissive.setHex(rc); ringMat.emissiveIntensity = ri * (S.ring === 'scan' ? 0.55 + 0.45 * Math.sin(t * 12) : 1);
+    beamMat.opacity = S.beam * (0.32 + 0.12 * Math.sin(t * 45));
+    flashL.intensity = S.flash; S.flash *= Math.exp(-dt * 9);
+    if (focusGoal) {
+      const f = k(4); controls.target.lerp(focusGoal.target, f); camera.position.lerp(focusGoal.pos, f);
+      if (camera.position.distanceTo(focusGoal.pos) < 0.003) focusGoal = null;
+    }
+    if (sel && helper.visible) helper.box.setFromObject(sel);
+    controls.update();
+    renderer.render(scene, camera);
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    for (const { p, b } of hsEls) {
+      PART3D[p.id].a.getWorldPosition(pv); pv.project(camera);
+      const show = hsOn && pv.z < 1 && (!p.inside || S.door > 0.55 || S.xray);
+      b.hidden = !show;
+      if (show) b.style.transform = `translate(${((pv.x + 1) / 2) * w - 12}px, ${((1 - pv.y) / 2) * h - 12}px)`;
+    }
+  }
+  $('#loading').hidden = true;
+  tick();
+
+  // 예시 기록 사진: 문을 연 장면을 한 번 찍어 둔다
+  requestAnimationFrame(() => {
+    const saved = [S.door, S.ta];
+    S.door = 1; S.ta = 1; door.rotation.y = -1.95; trayA.position.z = trayZ + 0.17;
+    scene.updateMatrixWorld(true);
+    EX.photo = photo(); S.flash = 0;
+    [S.door, S.ta] = saved; door.rotation.y = -1.95 * S.door; trayA.position.z = trayZ + 0.17 * S.ta;
+    if (shownRec === EX) showRecord(EX);
+  });
+}
+</script>
